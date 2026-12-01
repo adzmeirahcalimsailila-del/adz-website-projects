@@ -1,0 +1,387 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --primary: #00d2ff;      /* Cyan / Techy Blue */
+    --primary-dark: #0088cc;
+    --text-light: #ffffff;
+    --text-muted: #a0aec0;
+    --glass-bg: rgba(15, 23, 42, 0.6); /* Semi-transparent dark blue */
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --danger: #ef4444;
+}
+
+body {
+  background-image: linear-gradient(rgba(241, 245, 249, 0.85), rgba(226, 232, 240, 0.9)), url('../css/backround.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+  
+  font-family: 'Inter', sans-serif;
+  color: #334155;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* ===== NAVBAR ===== */
+.navbar {
+    background: rgba(10, 25, 47, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.navbar h1 {
+    color: var(--text-light);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+}
+
+.nav-links {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--primary);
+    background: rgba(0, 210, 255, 0.1);
+    text-shadow: 0 0 8px rgba(0, 210, 255, 0.4);
+}
+
+.nav-links a.login-btn {
+    background: var(--primary);
+    color: #000;
+    font-weight: 600;
+}
+.nav-links a.login-btn:hover {
+    background: var(--text-light);
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.5);
+}
+
+.nav-links a.logout {
+    background: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.5);
+}
+.nav-links a.logout:hover {
+    background: var(--danger);
+    color: white;
+}
+
+/* ===== PAGE CONTAINER ===== */
+.page {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== WELCOME BAR ===== */
+.welcome-bar {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    padding: 15px 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-light);
+}
+.welcome-bar strong { color: var(--primary); }
+.welcome-bar a {
+    color: var(--text-light);
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    transition: 0.2s;
+}
+.welcome-bar a:hover { background: rgba(255, 255, 255, 0.2); }
+
+/* ===== HERO SECTION (Profile) ===== */
+.hero-section {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 40px;
+    margin-bottom: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.profile-pic {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--primary);
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+}
+
+.profile-pic-placeholder {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: rgba(0, 210, 255, 0.1);
+    border: 4px dashed var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    color: var(--primary);
+}
+
+.hero-info h1 {
+    color: var(--text-light);
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.hero-info .subtitle {
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.info-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.badge {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 210, 255, 0.3);
+    color: var(--text-light);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+.badge:hover {
+    background: rgba(0, 210, 255, 0.15);
+    border-color: var(--primary);
+}
+.badge strong { color: var(--primary); }
+
+/* ===== STATS GRID ===== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    padding: 25px;
+    border-radius: 16px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--primary);
+    box-shadow: 0 0 10px var(--primary);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 210, 255, 0.2);
+    border-color: rgba(0, 210, 255, 0.3);
+}
+
+.stat-card h3 {
+    font-size: 38px;
+    color: var(--primary);
+    margin-bottom: 5px;
+    font-weight: 700;
+    text-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+}
+
+.stat-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+/* ===== SUBJECTS CARD ===== */
+.subjects-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    padding: 30px;
+    border-radius: 16px;
+}
+
+.subjects-container h3 {
+    color: var(--text-light);
+    font-size: 20px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--glass-border);
+    font-weight: 600;
+}
+
+.subject-item {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-weight: 500;
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    border-left: 4px solid var(--primary);
+    transition: 0.3s;
+}
+.subject-item:hover {
+    background: rgba(0, 210, 255, 0.1);
+    transform: translateX(5px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .hero-content { flex-direction: column; text-align: center; gap: 20px; }
+    .navbar { flex-direction: column; gap: 15px; padding: 15px; }
+    .nav-links { flex-wrap: wrap; justify-content: center; }
+    .info-badges { justify-content: center; }
+}
+.learning-container {
+    /* Ito yung magic: 85% opacity lang para makita yung background sa likod */
+    background: rgba(255, 255, 255, 0.85) !important; 
+    
+    /* Ito yung blur effect (glassmorphism) */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    
+    /* Konting border para lumutang */
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(10, 25, 47, 0.15) !important;
+}
+
+.week-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: #f4f8fc;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border-left: 5px solid #007bff;
+    transition: 0.3s;
+}
+
+.week-item:hover {
+    transform: translateX(5px);
+    background: #eaf2fc;
+}
+
+.week-item.done { border-left-color: #2ecc71; }
+.week-item.pending { border-left-color: #e67e22; opacity: 0.8; }
+
+.week-text {
+    color: #0a192f;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge.done { background: #d4f5e2 !important; color: #1a8a4a !important; }
+.badge.pending { background: #fdeccd !important; color: #b5651d !important; }
+/* ==========================================
+   FINAL OVERRIDE: GLASSMORPHISM EFFECT
+   ========================================== */
+.learning-container, 
+.learning-container .file-item,
+.learning-container .week-item,
+.learning-container > div {
+    /* Ginawa nating 75% transparent yung puti para lumitaw talaga yung background */
+    background: rgba(255, 255, 255, 0.75) !important;
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15) !important;
+}
+
+.learning-container h2, 
+.learning-container h3,
+.learning-container .week-text,
+.learning-container .file-name {
+    color: #0a192f !important;
+}
+
+/* Yung mga inner boxes (tulad ng week item) lagyan natin ng konting shade */
+.learning-container .week-item {
+    background: rgba(240, 248, 255, 0.6) !important;
+}
